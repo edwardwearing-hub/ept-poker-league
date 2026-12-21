@@ -49,5 +49,5 @@ next-env.d.ts
 
 # raw game asset archives
 *.zip
-archive/
+/archive/
 
