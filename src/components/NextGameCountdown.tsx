@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
-import { Calendar, Download, ExternalLink, ChevronDown, Share2, Check } from 'lucide-react';
+import Link from 'next/link';
+import { Calendar, Download, ExternalLink, ChevronDown, Share2, Check, Sparkles, Trophy, Archive, Crown } from 'lucide-react';
 import { triggerHaptic } from '@/lib/haptics';
 import { playCardSlide } from '@/lib/felt-audio';
 
@@ -181,6 +182,70 @@ export default function NextGameCountdown({ initialTargetDate }: Props) {
         hour: '2-digit',
         minute: '2-digit'
     }) : '';
+
+    // Show off-season "Preparing for 2027 Season" hero automatically whenever no future game date is scheduled
+    const isOffSeasonPrep = !targetDate || isNaN(targetDate.getTime()) || targetDate.getTime() <= Date.now();
+
+    if (isOffSeasonPrep) {
+        return (
+            <section className="relative w-full overflow-hidden rounded-3xl border-2 border-gold/45 shadow-[0_0_55px_rgba(212,175,55,0.18)] py-12 md:py-18 px-5 sm:px-8 bg-[#0b130f]">
+                <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(212,175,55,0.2)_0%,_rgba(11,19,15,0.92)_55%,_#070c09_100%)] pointer-events-none" />
+                <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/70 to-transparent pointer-events-none" />
+
+                <div className="relative z-10 max-w-4xl mx-auto text-center flex flex-col items-center space-y-5">
+                    <div className="inline-flex items-center gap-2.5 px-5 py-1.5 rounded-full border border-gold/50 bg-gold/10 backdrop-blur-sm shadow-[0_0_20px_rgba(212,175,55,0.2)]">
+                        <span className="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse shadow-[0_0_10px_rgba(251,191,36,0.9)]" />
+                        <Sparkles size={14} className="text-gold" />
+                        <span className="text-gold font-black uppercase tracking-[0.2em] text-xs sm:text-sm">
+                            Off-Season · Shuffling Up
+                        </span>
+                    </div>
+
+                    <h1
+                        className="text-3xl sm:text-5xl md:text-6xl font-black uppercase tracking-wider bg-gradient-to-r from-[#cfb53b] via-[#fff5c8] to-[#cfb53b] bg-clip-text text-transparent drop-shadow-[0_0_25px_rgba(212,175,55,0.35)] leading-tight"
+                        style={{ fontFamily: 'serif' }}
+                    >
+                        Preparing for the 2027 Season
+                    </h1>
+
+                    <p className="text-sm sm:text-base text-zinc-300 max-w-2xl leading-relaxed">
+                        The 2026 chips have settled. New 2027 rules, seat positioning telemetry, and live Firestore scoring are locked in — <strong className="text-gold">Game 1 date dropping soon.</strong>
+                    </p>
+
+                    <div className="flex items-center gap-4 text-gold/60 text-lg tracking-[0.6em] select-none py-1">
+                        <span>♠</span>
+                        <span className="text-red-400/70">♥</span>
+                        <span className="text-red-400/70">♦</span>
+                        <span>♣</span>
+                    </div>
+
+                    <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+                        <Link
+                            href="/2026"
+                            className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 via-gold to-yellow-400 text-black font-black text-xs uppercase tracking-wider inline-flex items-center gap-2 shadow-[0_0_18px_rgba(212,175,55,0.35)] hover:brightness-110 transition"
+                        >
+                            <Trophy size={14} />
+                            <span>2026 Season Archive</span>
+                        </Link>
+                        <Link
+                            href="/hall-of-fame"
+                            className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-gold/35 text-gold font-black text-xs uppercase tracking-wider inline-flex items-center gap-2 transition"
+                        >
+                            <Crown size={14} />
+                            <span>All-Time Hall of Fame</span>
+                        </Link>
+                        <Link
+                            href="/archive"
+                            className="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-zinc-200 font-bold text-xs uppercase tracking-wider inline-flex items-center gap-2 transition"
+                        >
+                            <Archive size={14} />
+                            <span>2013–2019 Vault</span>
+                        </Link>
+                    </div>
+                </div>
+            </section>
+        );
+    }
 
     return (
         <section className="relative w-full overflow-hidden rounded-3xl border border-gold/30 shadow-[0_0_50px_rgba(212,175,55,0.1)] py-12 md:py-20 px-4 bg-[#111]">

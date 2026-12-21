@@ -18,6 +18,7 @@ import {
   RotateCcw,
   Images,
   Upload,
+  Copy,
 } from 'lucide-react';
 import {
   CORE_2027_ROSTER,
@@ -112,6 +113,7 @@ export default function Game2027ClipboardForm({ adminPassword, onDraftGazetteFro
   const [notes, setNotes] = useState<string>('');
   const [photos, setPhotos] = useState<Game2027Photo[]>([]);
   const [compressingPhotos, setCompressingPhotos] = useState<boolean>(false);
+  const [copiedRecapId, setCopiedRecapId] = useState<string | null>(null);
   const [rows, setRows] = useState<Game2027PlayerEntry[]>(() => makeDefaultRows());
   const [newPlayerName, setNewPlayerName] = useState<string>('');
 
@@ -362,6 +364,49 @@ export default function Game2027ClipboardForm({ adminPassword, onDraftGazetteFro
       }
     } catch {
       setStatusMsg({ type: 'err', text: 'Failed to delete game.' });
+    }
+  };
+
+  const handleCopyMessengerRecap = async (
+    gameData: {
+      id: string;
+      title: string;
+      date: string;
+      potTotal: number;
+      sidePot: number;
+      finalTwoDeal: boolean;
+      notes: string;
+      players: Game2027PlayerEntry[];
+    }
+  ) => {
+    const active = gameData.players.filter(p => p.played);
+    const p1 = active.find(p => p.position === 1);
+    const p2 = active.find(p => p.position === 2);
+    const p3 = active.find(p => p.position === 3);
+
+    const koCounts: Record<string, number> = {};
+    active.forEach(p => (p.knockedOutBy || []).forEach(k => (koCounts[k] = (koCounts[k] || 0) + 1)));
+    const topKoEntry = Object.entries(koCounts).sort((a, b) => b[1] - a[1])[0];
+
+    const lines = [
+      `♠️ E.P.T. 2027 — ${gameData.title} (${gameData.date})`,
+      `💰 Pot: £${gameData.potTotal}${gameData.sidePot > 0 ? ` | Side Pot: £${gameData.sidePot}` : ''} | ${active.length} Players`,
+      gameData.finalTwoDeal ? `🤝 Heads-Up: Final 2 Chop / Deal` : `⚔️ Heads-Up: Played Out to Winner`,
+      '',
+      p1 ? `🥇 1st: ${p1.name}${p1.winnings > 0 ? ` (£${p1.winnings})` : ''}` : null,
+      p2 ? `🥈 2nd: ${p2.name}${p2.winnings > 0 ? ` (£${p2.winnings})` : ''}` : null,
+      p3 ? `🥉 3rd: ${p3.name}${p3.winnings > 0 ? ` (£${p3.winnings})` : ''}` : null,
+      topKoEntry ? `☠️ Top Assassin: ${topKoEntry[0]} (${topKoEntry[1]} KOs)` : null,
+      gameData.notes ? `\n📝 Notes: ${gameData.notes}` : null,
+      `\n🏆 Live 2027 Standings: https://ept-poker-league.vercel.app/table`,
+    ].filter(Boolean);
+
+    try {
+      await navigator.clipboard.writeText(lines.join('\n'));
+      setCopiedRecapId(gameData.id);
+      setTimeout(() => setCopiedRecapId(null), 2200);
+    } catch {
+      setStatusMsg({ type: 'err', text: 'Could not copy to clipboard.' });
     }
   };
 
@@ -848,6 +893,26 @@ export default function Game2027ClipboardForm({ adminPassword, onDraftGazetteFro
               <span>1-Click Draft Gazette from Notes</span>
             </button>
           )}
+
+          <button
+            type="button"
+            onClick={() =>
+              handleCopyMessengerRecap({
+                id: 'current-form',
+                title: title.trim() || `Game ${gameNumber}`,
+                date,
+                potTotal: effectivePot,
+                sidePot: effectiveSidePot,
+                finalTwoDeal,
+                notes: notes.trim(),
+                players: rows,
+              })
+            }
+            className="px-4 py-3 rounded-xl bg-blue-500/20 hover:bg-blue-500/30 border border-blue-400/45 text-blue-200 font-black text-xs sm:text-sm uppercase tracking-wider inline-flex items-center gap-2 transition cursor-pointer"
+          >
+            {copiedRecapId === 'current-form' ? <Check size={16} /> : <Copy size={16} />}
+            <span>{copiedRecapId === 'current-form' ? 'Copied for Messenger!' : 'Copy Messenger Recap'}</span>
+          </button>
         </div>
       </form>
 
@@ -921,6 +986,14 @@ export default function Game2027ClipboardForm({ adminPassword, onDraftGazetteFro
                     </div>
 
                     <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => handleCopyMessengerRecap(g)}
+                        className="px-3 py-1.5 rounded-lg bg-blue-500/15 hover:bg-blue-500/25 border border-blue-400/30 text-blue-200 text-xs font-bold inline-flex items-center gap-1 cursor-pointer"
+                      >
+                        {copiedRecapId === g.id ? <Check size={12} /> : <Copy size={12} />}
+                        <span>{copiedRecapId === g.id ? 'Copied!' : 'Messenger'}</span>
+                      </button>
                       <button
                         type="button"
                         onClick={() => handleEditGame(g)}

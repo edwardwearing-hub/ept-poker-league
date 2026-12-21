@@ -335,6 +335,26 @@ export default function SidebarContent({ stats, onLinkClick, playerName: initial
                         )}
                     </div>
 
+                    {/* ALL-TIME HALL OF FAME */}
+                    <Link
+                        href="/hall-of-fame"
+                        onClick={onLinkClick}
+                        className={clsx(
+                            "flex items-center justify-between px-3.5 py-2.5 rounded-xl transition-all duration-200 group active:scale-98 min-h-[44px]",
+                            pathname === '/hall-of-fame'
+                                ? "bg-gradient-to-r from-gold/20 via-amber-500/10 to-transparent border border-gold/40 text-gold font-bold shadow-[0_0_15px_rgba(212,175,55,0.15)]"
+                                : "text-zinc-300 hover:text-white hover:bg-white/5"
+                        )}
+                    >
+                        <div className="flex items-center gap-3">
+                            <Crown className={clsx("w-4 h-4 transition-colors", pathname === '/hall-of-fame' ? "text-gold" : "text-amber-400 group-hover:text-gold")} />
+                            <span className="font-bold text-sm tracking-tight">Hall of Fame</span>
+                        </div>
+                        <span className="px-1.5 py-0.2 rounded text-[8px] font-mono font-black uppercase bg-gold/15 text-gold border border-gold/30">
+                            ALL-TIME
+                        </span>
+                    </Link>
+
                     {/* PILLAR 3: PLAYER INTEL (Grouped Accordion) */}
                     <div className="rounded-xl border border-white/5 bg-black/20 overflow-hidden">
                         <button

@@ -601,3 +601,19 @@ export async function save2027GamePhotos(gameId: string, photos: Game2027Photo[]
   await batch.commit();
   return validPhotos.length;
 }
+
+export async function get2027GamesWithPhotos(): Promise<{ gameId: string; title: string; date: string; photos: Game2027Photo[] }[]> {
+  try {
+    const games = await get2027Games();
+    const withPhotos = await Promise.all(
+      games.map(async g => {
+        const photos = await get2027GamePhotos(g.id);
+        return { gameId: g.id, title: g.title, date: g.date, photos };
+      })
+    );
+    return withPhotos.filter(item => item.photos.length > 0).reverse();
+  } catch (err) {
+    console.error('[Season2027] Failed to load games with photos:', err);
+    return [];
+  }
+}

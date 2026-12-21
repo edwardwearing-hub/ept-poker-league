@@ -346,7 +346,7 @@ export default async function StatsPage() {
                                     p.gamesPlayed > 0 ? ((p.rebuys || 0) / p.gamesPlayed).toFixed(2) : "0.00";
                                 const winPct =
                                     p.winPercentage !== undefined
-                                        ? `${(p.winPercentage * 100).toFixed(1)}%`
+                                        ? `${(p.winPercentage > 1 ? p.winPercentage : p.winPercentage * 100).toFixed(1)}%`
                                         : p.gamesPlayed > 0
                                         ? `${(((p.wins || 0) / p.gamesPlayed) * 100).toFixed(1)}%`
                                         : "0.0%";

@@ -1,7 +1,9 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { getGameHistory } from '@/lib/data';
+import { get2027GamesWithPhotos } from '@/lib/season2027';
 import HistoryClientLayout from './HistoryClientLayout';
+import Game2027PhotoGallery from '@/components/Game2027PhotoGallery';
 import PointsKey from '@/components/PointsKey';
 import LeagueSubNav from '@/components/LeagueSubNav';
 
@@ -25,7 +27,10 @@ export const metadata: Metadata = {
 };
 
 export default async function HistoryPage() {
-    const sessions = await getGameHistory();
+    const [sessions, photoGroups] = await Promise.all([
+        getGameHistory(),
+        get2027GamesWithPhotos(),
+    ]);
 
     return (
         <div className="min-h-screen bg-[#1c1c1c] text-white p-4 md:p-8 font-sans pb-32">
@@ -41,6 +46,8 @@ export default async function HistoryPage() {
                     </p>
                     <PointsKey />
                 </div>
+
+                <Game2027PhotoGallery groups={photoGroups} />
 
                 <HistoryClientLayout initialSessions={sessions} />
             </div>
