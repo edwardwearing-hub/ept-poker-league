@@ -27,7 +27,8 @@ import {
     Gamepad2,
     Sparkles,
     Trophy,
-    CalendarDays
+    CalendarDays,
+    Archive
 } from 'lucide-react';
 import { clsx } from 'clsx';
 import RiverReportPlayer from './RiverReportPlayer';
@@ -53,11 +54,13 @@ export default function SidebarContent({ stats, onLinkClick, playerName: initial
     // Accordion expand states (auto-expand if current route matches)
     const isLeagueRoute = ['/table', '/final', '/stats', '/history'].some(r => pathname === r);
     const isArchive2026Route = pathname.startsWith('/2026');
+    const isHistoryVaultRoute = pathname.startsWith('/archive');
     const isIntelRoute = ['/scouting', '/bounties', '/gazette'].some(r => pathname.startsWith(r));
     const isCasinoRoute = ['/vegas', '/syndicate'].some(r => pathname.startsWith(r));
 
     const [leagueOpen, setLeagueOpen] = useState(true);
     const [archive2026Open, setArchive2026Open] = useState(false);
+    const [historyVaultOpen, setHistoryVaultOpen] = useState(false);
     const [intelOpen, setIntelOpen] = useState(true);
     const [casinoOpen, setCasinoOpen] = useState(true);
     const [hostOpen, setHostOpen] = useState(false);
@@ -65,9 +68,10 @@ export default function SidebarContent({ stats, onLinkClick, playerName: initial
     useEffect(() => {
         if (isLeagueRoute) setLeagueOpen(true);
         if (isArchive2026Route) setArchive2026Open(true);
+        if (isHistoryVaultRoute) setHistoryVaultOpen(true);
         if (isIntelRoute) setIntelOpen(true);
         if (isCasinoRoute) setCasinoOpen(true);
-    }, [pathname, isLeagueRoute, isArchive2026Route, isIntelRoute, isCasinoRoute]);
+    }, [pathname, isLeagueRoute, isArchive2026Route, isHistoryVaultRoute, isIntelRoute, isCasinoRoute]);
 
     useEffect(() => {
         const updatePlayer = () => {
@@ -269,6 +273,59 @@ export default function SidebarContent({ stats, onLinkClick, playerName: initial
                                         >
                                             <div className="flex items-center gap-2.5">
                                                 <Icon size={14} className={isActive ? "text-gold" : "text-zinc-500"} />
+                                                <span>{item.name}</span>
+                                            </div>
+                                        </Link>
+                                    );
+                                })}
+                            </div>
+                        )}
+                    </div>
+
+                    {/* HISTORICAL VAULT (2013–2019 Leagues) */}
+                    <div className="rounded-xl border border-amber-500/20 bg-black/25 overflow-hidden">
+                        <button
+                            type="button"
+                            onClick={() => setHistoryVaultOpen(!historyVaultOpen)}
+                            className="w-full flex items-center justify-between px-3.5 py-2.5 text-zinc-300 hover:text-white hover:bg-white/5 transition min-h-[44px] cursor-pointer"
+                        >
+                            <div className="flex items-center gap-3">
+                                <Archive className="w-4 h-4 text-amber-400" />
+                                <span className="font-black text-xs uppercase tracking-wider">2013–2019 Vault</span>
+                            </div>
+                            <div className="flex items-center gap-1.5">
+                                <span className="px-1.5 py-0.2 rounded text-[8px] font-mono font-black uppercase bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                                    ARCHIVE
+                                </span>
+                                {historyVaultOpen ? <ChevronDown size={14} className="text-zinc-500" /> : <ChevronRight size={14} className="text-zinc-500" />}
+                            </div>
+                        </button>
+
+                        {historyVaultOpen && (
+                            <div className="px-2 pb-2 space-y-0.5 border-t border-white/5 pt-1">
+                                {[
+                                    { name: 'All-Time Vault (2013–19)', href: '/archive', icon: Archive },
+                                    { name: 'E.P.T. 2013 League', href: '/archive/2013', icon: Trophy },
+                                    { name: 'E.P.T. 2014 League', href: '/archive/2014', icon: Trophy },
+                                    { name: 'E.P.T. 2015 League', href: '/archive/2015', icon: Trophy },
+                                    { name: 'E.P.T. 2019 League', href: '/archive/2019', icon: Trophy },
+                                ].map((item) => {
+                                    const Icon = item.icon;
+                                    const isActive = pathname === item.href;
+                                    return (
+                                        <Link
+                                            key={item.href}
+                                            href={item.href}
+                                            onClick={onLinkClick}
+                                            className={clsx(
+                                                "flex items-center justify-between px-3 py-2 rounded-lg text-xs transition-all min-h-[38px]",
+                                                isActive
+                                                    ? "bg-amber-500/15 text-amber-300 font-bold border border-amber-500/30"
+                                                    : "text-zinc-400 hover:text-white hover:bg-white/5"
+                                            )}
+                                        >
+                                            <div className="flex items-center gap-2.5">
+                                                <Icon size={13} className={isActive ? "text-amber-300" : "text-zinc-500"} />
                                                 <span>{item.name}</span>
                                             </div>
                                         </Link>

@@ -8,8 +8,12 @@ import { notFound } from 'next/navigation';
 import HijackWrapper from "@/components/HijackWrapper";
 import AttackButton from "@/components/AttackButton";
 import PlayerAcademyCoachingProfile from "@/components/scouting/PlayerAcademyCoachingProfile";
+import PlayerSeasonStatsSwitcher, { type PlayerEraStats } from "@/components/scouting/PlayerSeasonStatsSwitcher";
 import WantedVideo from "@/components/WantedVideo";
 import { getAvatarFilename } from "@/lib/avatars";
+import { ARCHIVE_2026_STANDINGS } from "@/lib/archive2026";
+import { get2027SeasonSummary } from "@/lib/season2027";
+import { getPlayerHistoricalCareer } from "@/lib/archiveHistory";
 
 export const revalidate = 0;
 export const dynamic = 'force-dynamic';
@@ -23,9 +27,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const decodedName = decodeURIComponent(name);
     return {
         title: `${decodedName} - Scouting Report`,
-        description: `Career statistics, nemesis matchups, finish positions, re-buy averages, bubble finishes, and telemetry for ${decodedName} in the E.P.T. 2026 Poker League.`,
+        description: `Career statistics, nemesis matchups, finish positions, re-buy averages, bubble finishes, and telemetry for ${decodedName} in the E.P.T. 2027 Poker League.`,
         openGraph: {
-            title: `${decodedName} | E.P.T. 2026 Scouting Dossier`,
+            title: `${decodedName} | E.P.T. 2027 Scouting Dossier`,
             description: `Career statistics, nemesis matchups, and telemetry for ${decodedName}.`,
             images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: `${decodedName} Scouting Report` }],
         },
@@ -35,12 +39,94 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function PlayerProfile({ params }: Props) {
     const { name } = await params;
     const decodedName = decodeURIComponent(name);
-    const players = await getLeaderboardData();
+    const [players, season2027] = await Promise.all([
+        getLeaderboardData(),
+        get2027SeasonSummary(),
+    ]);
     const player = players.find(p => p.name === decodedName);
 
     if (!player) {
         notFound();
     }
+
+    // Build 4-mode season stats for this player: Total (2026+), 2026, 2027, Archive (2013–2019)
+    const p2026 = ARCHIVE_2026_STANDINGS.find(p => p.name.toLowerCase() === player.name.toLowerCase());
+    const p2027 = season2027.allPlayerStats.find(p => p.name.toLowerCase() === player.name.toLowerCase());
+    const pArchive = getPlayerHistoricalCareer(player.name);
+
+    const stats2026: PlayerEraStats = {
+        label: '2026 Season Stats',
+        subtitle: 'Completed 11-game 2026 season (Jan 24 – Dec 19, 2026)',
+        gamesPlayed: p2026?.gamesPlayed || 0,
+        wins: p2026?.wins || 0,
+        points: p2026?.points || 0,
+        knockOuts: p2026?.knockOuts || 0,
+        rebuys: p2026?.rebuys || 0,
+        addOns: p2026?.addOns || 0,
+        cashPaid: p2026?.cashPaid || 0,
+        winnings: p2026?.winnings || 0,
+        profit: p2026?.profit || 0,
+        winPercentage: p2026?.winPercentage || 0,
+        avgFinish: p2026?.avgFinish || 0,
+        bonusChips: p2026?.bonusChips || 0,
+    };
+
+    const stats2027: PlayerEraStats = {
+        label: '2027 Season Stats',
+        subtitle: 'Live 2027 season tracked in Firebase Firestore',
+        gamesPlayed: p2027?.gamesPlayed || 0,
+        wins: p2027?.wins || 0,
+        points: p2027?.points || 0,
+        knockOuts: p2027?.knockOuts || 0,
+        rebuys: p2027?.rebuys || 0,
+        addOns: p2027?.addOns || 0,
+        cashPaid: p2027?.cashPaid || 0,
+        winnings: p2027?.winnings || 0,
+        profit: p2027?.profit || 0,
+        winPercentage: p2027?.winPercentage || 0,
+        avgFinish: p2027?.avgFinish || 0,
+        bonusChips: p2027?.bonusChips || 0,
+        bestSeat: p2027?.bestSeat?.label || null,
+        worstSeat: p2027?.worstSeat?.label || null,
+        dealsMade: p2027?.dealsMade || 0,
+        headsUpPlayedOut: p2027?.headsUpPlayedOut || 0,
+    };
+
+    const totalGames26Plus = stats2026.gamesPlayed + stats2027.gamesPlayed;
+    const totalWins26Plus = stats2026.wins + stats2027.wins;
+    const total2026Plus: PlayerEraStats = {
+        label: 'Total Modern Era Stats (2026 Onwards)',
+        subtitle: 'Combined 2026 final record + live 2027 season',
+        gamesPlayed: totalGames26Plus,
+        wins: totalWins26Plus,
+        points: stats2026.points + stats2027.points,
+        knockOuts: stats2026.knockOuts + stats2027.knockOuts,
+        rebuys: stats2026.rebuys + stats2027.rebuys,
+        addOns: stats2026.addOns + stats2027.addOns,
+        cashPaid: stats2026.cashPaid + stats2027.cashPaid,
+        winnings: stats2026.winnings + stats2027.winnings,
+        profit: stats2026.profit + stats2027.profit,
+        winPercentage: totalGames26Plus > 0 ? Number(((totalWins26Plus / totalGames26Plus) * 100).toFixed(1)) : 0,
+        bonusChips: (stats2026.bonusChips || 0) + (stats2027.bonusChips || 0),
+    };
+
+    const archiveStats: PlayerEraStats | null = pArchive
+        ? {
+              label: 'Classic Archive Stats (2013–2019)',
+              subtitle: `Combined record across ${pArchive.seasonsPlayed} classic ${pArchive.seasonsPlayed === 1 ? 'season' : 'seasons'}`,
+              gamesPlayed: pArchive.gamesPlayed,
+              wins: pArchive.wins,
+              points: pArchive.points,
+              knockOuts: pArchive.knockOuts,
+              rebuys: pArchive.rebuys,
+              addOns: pArchive.addOns,
+              cashPaid: pArchive.cashPaid,
+              winnings: pArchive.winnings,
+              profit: pArchive.profit,
+              winPercentage: pArchive.winPercentage,
+              perSeason: pArchive.perSeason,
+          }
+        : null;
 
     const report = generateScoutingReport(player);
 
@@ -50,7 +136,7 @@ export default async function PlayerProfile({ params }: Props) {
             : '0.00';
     const winPct =
         player.winPercentage !== undefined
-            ? (player.winPercentage * 100).toFixed(1)
+            ? (player.winPercentage > 1 ? player.winPercentage : player.winPercentage * 100).toFixed(1)
             : player.gamesPlayed > 0
             ? (((player.wins || 0) / player.gamesPlayed) * 100).toFixed(1)
             : '0.0';
@@ -203,6 +289,14 @@ export default async function PlayerProfile({ params }: Props) {
                         </div>
                     </div>
                 </div>
+
+                {/* 4-Mode Season Stats Switcher: Total (2026+), 2026, 2027, Archive (2013–2019) */}
+                <PlayerSeasonStatsSwitcher
+                    total2026Plus={total2026Plus}
+                    stats2026={stats2026}
+                    stats2027={stats2027}
+                    archiveStats={archiveStats}
+                />
 
                 {/* Official Google Sheet Telemetry Breakdown (3 Panels) */}
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
