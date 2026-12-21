@@ -23,7 +23,7 @@ export default function SyndicateAnnouncementModal() {
   useEffect(() => {
     // Check if player has already dismissed the new Academy & Vegas announcement
     try {
-      const hasSeen = localStorage.getItem('ept_academy_vegas_announced_v2026');
+      const hasSeen = localStorage.getItem('ept_academy_vegas_announced_v2027');
       if (!hasSeen) {
         const timer = setTimeout(() => setIsOpen(true), 600);
         return () => clearTimeout(timer);
@@ -33,14 +33,14 @@ export default function SyndicateAnnouncementModal() {
 
   const handleClose = () => {
     try {
-      localStorage.setItem('ept_academy_vegas_announced_v2026', 'true');
+      localStorage.setItem('ept_academy_vegas_announced_v2027', 'true');
     } catch {}
     setIsOpen(false);
   };
 
   const handleGoAcademy = () => {
     try {
-      localStorage.setItem('ept_academy_vegas_announced_v2026', 'true');
+      localStorage.setItem('ept_academy_vegas_announced_v2027', 'true');
     } catch {}
     setIsOpen(false);
     router.push('/academy');
@@ -48,7 +48,7 @@ export default function SyndicateAnnouncementModal() {
 
   const handleGoVegas = () => {
     try {
-      localStorage.setItem('ept_academy_vegas_announced_v2026', 'true');
+      localStorage.setItem('ept_academy_vegas_announced_v2027', 'true');
     } catch {}
     setIsOpen(false);
     router.push('/vegas');
@@ -91,7 +91,7 @@ export default function SyndicateAnnouncementModal() {
               </div>
               <span className="px-3 py-1 rounded-full bg-gold/20 text-gold-glow border border-gold/40 text-[10px] sm:text-xs font-black uppercase tracking-widest backdrop-blur-md flex items-center gap-1.5 shadow-[0_0_12px_rgba(212,175,55,0.4)]">
                 <Flame size={14} className="text-gold" />
-                MAJOR 2026 FEATURE RELEASE
+                MAJOR 2027 FEATURE RELEASE
               </span>
             </div>
 

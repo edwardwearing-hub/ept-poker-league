@@ -33,21 +33,21 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "E.P.T. 2026 Poker League",
-    template: "%s | E.P.T. 2026 Poker League"
+    default: "E.P.T. 2027 Poker League",
+    template: "%s | E.P.T. 2027 Poker League"
   },
-  description: "The official league tracker, live leaderboard, tournament reports, and GTO Poker Academy for E.P.T. 2026.",
+  description: "The official league tracker, live leaderboard, tournament reports, and GTO Poker Academy for E.P.T. 2027.",
   openGraph: {
-    title: "E.P.T. 2026 Poker League",
-    description: "The official league tracker, live leaderboard, tournament reports, and GTO Poker Academy for E.P.T. 2026.",
+    title: "E.P.T. 2027 Poker League",
+    description: "The official league tracker, live leaderboard, tournament reports, and GTO Poker Academy for E.P.T. 2027.",
     url: siteUrl,
-    siteName: "E.P.T. 2026 Poker League",
+    siteName: "E.P.T. 2027 Poker League",
     images: [
       {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "E.P.T. 2026 Poker League Official Championship Banner",
+        alt: "E.P.T. 2027 Poker League Official Championship Banner",
       },
     ],
     locale: "en_GB",
@@ -55,8 +55,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "E.P.T. 2026 Poker League",
-    description: "The official league tracker, live leaderboard, tournament reports, and GTO Poker Academy for E.P.T. 2026.",
+    title: "E.P.T. 2027 Poker League",
+    description: "The official league tracker, live leaderboard, tournament reports, and GTO Poker Academy for E.P.T. 2027.",
     images: ["/og-image.jpg"],
   },
   robots: {

@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import StatCorner from "@/components/StatCorner";
 import LeagueSubNav from "@/components/LeagueSubNav";
+import SeatAndDealAnalytics from "@/components/SeatAndDealAnalytics";
 import { getLeaderboardData, getGlobalStats, getGameHistory } from "@/lib/data";
+import { get2027SeasonSummary } from "@/lib/season2027";
 import Link from "next/link";
 import {
     Coins,
@@ -23,27 +25,28 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
     title: "Player Statistics & League Analytics",
     description:
-        "Deep-dive statistical graphs, season highs, knockout ratios, re-buy averages, bubble finishes, and profit trajectories for the E.P.T. 2026 Season.",
+        "Deep-dive statistical graphs, season highs, knockout ratios, re-buy averages, bubble finishes, and profit trajectories for the E.P.T. 2027 Season.",
     openGraph: {
-        title: "Player Statistics & League Analytics | E.P.T. 2026",
+        title: "Player Statistics & League Analytics | E.P.T. 2027",
         description:
-            "Deep-dive statistical graphs, season highs, re-buy averages, bubble finishes, and knockout ratios for the E.P.T. 2026 Season.",
+            "Deep-dive statistical graphs, season highs, re-buy averages, bubble finishes, and knockout ratios for the E.P.T. 2027 Season.",
         images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "EPT League Statistics" }],
     },
     twitter: {
         card: "summary_large_image",
-        title: "Player Statistics & League Analytics | E.P.T. 2026",
+        title: "Player Statistics & League Analytics | E.P.T. 2027",
         description:
-            "Deep-dive statistical graphs, season highs, re-buy averages, bubble finishes, and knockout ratios for the E.P.T. 2026 Season.",
+            "Deep-dive statistical graphs, season highs, re-buy averages, bubble finishes, and knockout ratios for the E.P.T. 2027 Season.",
         images: ["/og-image.jpg"],
     },
 };
 
 export default async function StatsPage() {
-    const [players, globalStats, history] = await Promise.all([
+    const [players, globalStats, history, season2027] = await Promise.all([
         getLeaderboardData(),
         getGlobalStats(),
         getGameHistory(),
+        get2027SeasonSummary(),
     ]);
 
     const gamesCompleted = history.length || Math.max(...players.map((p) => p.gamesPlayed || 0), 0);
@@ -113,9 +116,12 @@ export default async function StatsPage() {
                     League <span className="text-gold">Statistics &amp; Analytics</span>
                 </h1>
                 <p className="text-zinc-400 text-sm max-w-2xl mx-auto">
-                    Live macro-economic totals, £10 unit breakdown, re-buy averages, dynamic bubble finishes, and week-by-week knockout telemetry from the E.P.T. 2026 Google Sheet.
+                    Live macro-economic totals, £10 unit breakdown, re-buy averages, dynamic bubble finishes, and week-by-week knockout telemetry from the E.P.T. 2027 Google Sheet.
                 </p>
             </div>
+
+            {/* New 2027 Seat Positioning & Final-2 Deal Analytics */}
+            <SeatAndDealAnalytics summary={season2027} />
 
             {/* Top Row: StatCorner + Season Highs & Macro Economy */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">

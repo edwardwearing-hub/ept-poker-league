@@ -27,7 +27,7 @@ export default function TrophyShowcase() {
                             Championship Trophy
                         </h3>
                         <p className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest">
-                            Official 2026 Season Cup
+                            Official 2027 Season Cup
                         </p>
                     </div>
                 </div>

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
     title: 'Admin Console',
-    description: 'E.P.T. 2026 League Administrator Console',
+    description: 'E.P.T. 2027 League Administrator Console',
     robots: {
         index: false,
         follow: false,

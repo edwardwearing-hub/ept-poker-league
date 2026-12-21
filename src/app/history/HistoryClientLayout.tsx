@@ -14,7 +14,7 @@ export default function HistoryClientLayout({ initialSessions }: { initialSessio
     if (!initialSessions || initialSessions.length === 0) {
         return (
             <div className="p-8 text-center text-zinc-500 border border-white/5 bg-white/5 rounded-2xl glass-panel">
-                No game history found on the Master Spreadsheet. E.P.T 2026 is waiting to begin.
+                No game history found on the Master Spreadsheet. E.P.T 2027 is waiting to begin.
             </div>
         );
     }

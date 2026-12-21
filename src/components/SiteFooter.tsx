@@ -36,7 +36,7 @@ export default function SiteFooter() {
                             />
                             <div>
                                 <span className="text-sm font-black text-white tracking-wider uppercase block">
-                                    E.P.T. 2026
+                                    E.P.T. 2027
                                 </span>
                                 <span className="text-[9px] font-mono font-bold text-gold tracking-widest uppercase block">
                                     Official Poker League
@@ -190,7 +190,7 @@ export default function SiteFooter() {
 
                 {/* Footer Bottom Bar */}
                 <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500">
-                    <p>© 2026 E.P.T. Poker League. All rights reserved.</p>
+                    <p>© 2027 E.P.T. Poker League. All rights reserved.</p>
                     <div className="flex items-center gap-4 text-[11px] font-mono">
                         <span className="flex items-center gap-1 text-green-400">
                             <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-ping" />

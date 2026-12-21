@@ -10,16 +10,16 @@ export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
     title: 'Session Archive & Historical Game Logs',
-    description: 'The definitive historical record of games, finish orders, pots, and payouts for the E.P.T. 2026 Season.',
+    description: 'The definitive historical record of games, finish orders, pots, and payouts for the E.P.T. 2027 Season.',
     openGraph: {
-        title: 'Session Archive | E.P.T. 2026 Poker League',
-        description: 'Complete game logs, winners, payouts, and finish orders for the E.P.T. 2026 Season.',
+        title: 'Session Archive | E.P.T. 2027 Poker League',
+        description: 'Complete game logs, winners, payouts, and finish orders for the E.P.T. 2027 Season.',
         images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'EPT Session Archive' }],
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Session Archive | E.P.T. 2026 Poker League',
-        description: 'Complete game logs, winners, payouts, and finish orders for the E.P.T. 2026 Season.',
+        title: 'Session Archive | E.P.T. 2027 Poker League',
+        description: 'Complete game logs, winners, payouts, and finish orders for the E.P.T. 2027 Season.',
         images: ['/og-image.jpg'],
     },
 };
@@ -37,7 +37,7 @@ export default async function HistoryPage() {
                         Session Archive
                     </h1>
                     <p className="text-zinc-400 font-mono tracking-widest uppercase text-sm md:text-base mb-6">
-                        The definitive historical record of the E.P.T. 2026 Season
+                        The definitive historical record of the E.P.T. 2027 Season
                     </p>
                     <PointsKey />
                 </div>

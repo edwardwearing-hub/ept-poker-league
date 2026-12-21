@@ -11,25 +11,25 @@ import PrizePoolCalculator from "@/components/PrizePoolCalculator";
 import HostOperationsBanner from "@/components/HostOperationsBanner";
 import DevWrapper from "@/components/dev/DevWrapper";
 import { getGlobalStats, getLeaderboardData } from "@/lib/data";
-import { GraduationCap, Dices, Sparkles, ArrowRight, Flame, Trophy, Crown } from "lucide-react";
+import { GraduationCap, Dices, Sparkles, ArrowRight, Flame, Trophy, Crown, Download, FileText } from "lucide-react";
 
 export const revalidate = 0;
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'E.P.T. 2026 Poker League | Official Standings, Final & Academy',
-  description: 'The official live leaderboard, tournament reports, countdowns, player scouting profiles, and GTO Poker Academy for the E.P.T. 2026 Poker League.',
+  title: 'E.P.T. 2027 Poker League | Official Standings, Final & Academy',
+  description: 'The official live leaderboard, tournament reports, countdowns, player scouting profiles, and GTO Poker Academy for the E.P.T. 2027 Poker League.',
   openGraph: {
-    title: 'E.P.T. 2026 Poker League | Official Standings, Final & Academy',
-    description: 'The official live leaderboard, tournament reports, countdowns, player scouting profiles, and GTO Poker Academy for the E.P.T. 2026 Poker League.',
+    title: 'E.P.T. 2027 Poker League | Official Standings, Final & Academy',
+    description: 'The official live leaderboard, tournament reports, countdowns, player scouting profiles, and GTO Poker Academy for the E.P.T. 2027 Poker League.',
     url: '/',
-    siteName: 'E.P.T. 2026 Poker League',
-    images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'E.P.T. 2026 Poker League Championship Hub' }],
+    siteName: 'E.P.T. 2027 Poker League',
+    images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'E.P.T. 2027 Poker League Championship Hub' }],
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'E.P.T. 2026 Poker League',
+    title: 'E.P.T. 2027 Poker League',
     description: 'Live leaderboard, tournament reports, player profiles, and GTO Poker Academy.',
     images: ['/og-image.jpg'],
   },
@@ -49,6 +49,68 @@ export default async function Home() {
 
       {/* New Major Feature Launch Popup Announcement */}
       <SyndicateAnnouncementModal />
+
+      {/* 2026 Official Season Review PDF Download Banner */}
+      <DevWrapper id="home-season-report-download" label="2026 Season Report Download">
+        <section className="relative overflow-hidden rounded-2xl sm:rounded-3xl border-2 border-gold/50 bg-gradient-to-br from-[#0e1e16] via-charcoal-card to-black p-5 sm:p-7 shadow-[0_12px_36px_rgba(212,175,55,0.22)]">
+          <div
+            className="absolute inset-0 bg-cover bg-center opacity-20 pointer-events-none"
+            style={{ backgroundImage: `url('/images/final/championship_trophy.jpg')` }}
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/75 to-black/50 pointer-events-none" />
+
+          <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+            <div className="space-y-2 max-w-2xl">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold/20 text-gold border border-gold/40 text-[11px] font-black uppercase tracking-widest">
+                  <Trophy size={13} />
+                  2026 Season Complete
+                </span>
+                <span className="text-[11px] font-mono text-zinc-400 uppercase tracking-wider">
+                  9-Page Mobile PDF · Messenger Ready
+                </span>
+              </div>
+
+              <h2 className="text-2xl sm:text-3xl font-black text-white uppercase tracking-tight">
+                Official 2026 Season Review Report
+              </h2>
+
+              <p className="text-sm text-zinc-300 leading-relaxed">
+                Relive every high and low from all 11 games — final standings, <strong className="text-gold">Liam Duxbury&apos;s</strong> £320 Grand Final triumph, <strong className="text-emerald-400">Luke Daly&apos;s</strong> Points Crown, season awards, and real table photos.
+              </p>
+            </div>
+
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+              <a
+                href="/EPT_2026_Season_Report_Mobile.pdf"
+                download="EPT_2026_Season_Report_Mobile.pdf"
+                className="px-5 py-3 rounded-xl bg-gradient-to-r from-amber-500 via-gold to-yellow-400 text-black font-black text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(212,175,55,0.45)] hover:brightness-110 transition min-h-[44px]"
+              >
+                <Download size={16} />
+                <span>Download PDF Report</span>
+              </a>
+
+              <a
+                href="/EPT_2026_Season_Report_Mobile.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-4 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white border border-white/20 font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 transition min-h-[44px]"
+              >
+                <FileText size={16} />
+                <span>View PDF</span>
+              </a>
+
+              <Link
+                href="/2026"
+                className="px-4 py-3 rounded-xl bg-gold/15 hover:bg-gold/25 text-gold border border-gold/40 font-black text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 transition min-h-[44px]"
+              >
+                <span>2026 Archive</span>
+                <ArrowRight size={15} />
+              </Link>
+            </div>
+          </div>
+        </section>
+      </DevWrapper>
 
       {/* Next Game Countdown Section */}
       <DevWrapper id="home-countdown" label="Next Game Countdown">
@@ -86,7 +148,7 @@ export default async function Home() {
             </h3>
             <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold/15 text-gold border border-gold/30 text-xs font-black uppercase tracking-widest shadow-[0_0_12px_rgba(212,175,55,0.3)]">
               <Sparkles size={13} />
-              NEW 2026 RELEASES
+              2027 SEASON HUBS
             </span>
           </div>
         </div>

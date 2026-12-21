@@ -65,14 +65,14 @@ export default function MobileNav({ stats }: Props) {
                     <Link href="/" className="font-bold text-white tracking-wider flex items-center gap-2 active:opacity-80 transition-opacity">
                         <img
                             src="/ept-logo.jpg"
-                            alt="E.P.T. 2026 Poker League Logo"
+                            alt="E.P.T. 2027 Poker League Logo"
                             className={`w-8 h-8 rounded-lg border shadow-md object-cover ${
                                 isHighRoller ? 'border-[#ffd700] shadow-[0_0_12px_#ffd700]' : 'border-white/20'
                             }`}
                         />
                         <div className="flex flex-col">
                             <span className="text-xs sm:text-sm font-black tracking-wider leading-none flex items-center gap-1.5">
-                                <span>E.P.T. 2026</span>
+                                <span>E.P.T. 2027</span>
                                 {isHighRoller && (
                                     <span className="px-1.5 py-0.2 rounded bg-gradient-to-r from-[#ffd700] to-amber-500 text-black text-[8px] font-mono font-black uppercase">
                                         👑 VIP

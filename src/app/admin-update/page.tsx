@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { Calendar, Save, Trash2, Unlock, Image as ImageIcon, Upload, X, Link as LinkIcon, Sparkles } from 'lucide-react';
 import MultiSelect from '@/components/MultiSelect';
+import Game2027ClipboardForm from '@/components/admin/Game2027ClipboardForm';
 import { CANONICAL_PLAYER_NAMES } from '@/lib/roster';
 
 const PLAYERS = CANONICAL_PLAYER_NAMES;
@@ -398,6 +399,18 @@ export default function AdminUpdate() {
                     </button>
                 </div>
 
+                {/* 2027 Digital Clipboard Form (Firestore Single Source of Truth) */}
+                <Game2027ClipboardForm
+                    adminPassword={adminPassword}
+                    onDraftGazetteFromGame={({ date, episode, winner, notes }) => {
+                        setReportDate(date);
+                        setReportEpisode(episode);
+                        if (winner) setReportWinner(winner);
+                        setPressQuotes(notes);
+                        setReportContent('');
+                    }}
+                />
+
                 {/* Scheduling Section */}
                 <div className="bg-black/50 p-4 md:p-8 rounded-2xl border border-[#cfb53b]/30 relative overflow-hidden">
                     <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-[#ffd700] to-transparent opacity-50" />
@@ -531,7 +544,7 @@ export default function AdminUpdate() {
                                     type="text"
                                     value={reportDate}
                                     onChange={e => setReportDate(e.target.value)}
-                                    placeholder='January 24, 2026'
+                                    placeholder='January 24, 2027'
                                     className="w-full bg-gray-900 border border-gray-700 rounded-lg p-3 text-white focus:border-[#cfb53b] outline-none shadow-inner"
                                     required
                                 />

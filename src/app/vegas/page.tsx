@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description:
     'Play 8 authentic Las Vegas casino felt games with your Academy bankroll. Features interactive tutorials, authentic felt layouts, and zero-risk practice across Blackjack, Slots, Craps, Roulette, Baccarat, Video Poker, Sportsbook, and Pai Gow.',
   openGraph: {
-    title: 'Vegas Casino Classics & Tutorials | E.P.T. 2026 Poker League',
+    title: 'Vegas Casino Classics & Tutorials | E.P.T. 2027 Poker League',
     description:
       'Play 8 authentic Las Vegas casino felt games with your Academy bankroll across Blackjack, Slots, Craps, Roulette, Baccarat, Video Poker, Sportsbook, and Pai Gow.',
     url: '/vegas',
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Vegas Casino Classics & Tutorials | E.P.T. 2026',
+    title: 'Vegas Casino Classics & Tutorials | E.P.T. 2027',
     description: 'Play 8 authentic Las Vegas casino felt games with zero-risk practice.',
     images: ['/og-image.jpg'],
   },

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     title: 'Player Scouting Reports & Rival Intelligence',
     description: 'Detailed dossiers, play-style tendencies, nemesis matchups, re-buy averages, bubble finishes, and head-to-head records for all league contenders.',
     openGraph: {
-        title: 'Player Scouting Reports | E.P.T. 2026',
+        title: 'Player Scouting Reports | E.P.T. 2027',
         description: 'Detailed dossiers, play-style tendencies, and head-to-head records for all league contenders.',
         url: '/scouting',
         images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'EPT Scouting Reports' }],

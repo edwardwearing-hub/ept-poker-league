@@ -25,7 +25,9 @@ import {
     ChevronDown,
     ChevronRight,
     Gamepad2,
-    Sparkles
+    Sparkles,
+    Trophy,
+    CalendarDays
 } from 'lucide-react';
 import { clsx } from 'clsx';
 import RiverReportPlayer from './RiverReportPlayer';
@@ -50,19 +52,22 @@ export default function SidebarContent({ stats, onLinkClick, playerName: initial
 
     // Accordion expand states (auto-expand if current route matches)
     const isLeagueRoute = ['/table', '/final', '/stats', '/history'].some(r => pathname === r);
+    const isArchive2026Route = pathname.startsWith('/2026');
     const isIntelRoute = ['/scouting', '/bounties', '/gazette'].some(r => pathname.startsWith(r));
     const isCasinoRoute = ['/vegas', '/syndicate'].some(r => pathname.startsWith(r));
 
     const [leagueOpen, setLeagueOpen] = useState(true);
+    const [archive2026Open, setArchive2026Open] = useState(false);
     const [intelOpen, setIntelOpen] = useState(true);
     const [casinoOpen, setCasinoOpen] = useState(true);
     const [hostOpen, setHostOpen] = useState(false);
 
     useEffect(() => {
         if (isLeagueRoute) setLeagueOpen(true);
+        if (isArchive2026Route) setArchive2026Open(true);
         if (isIntelRoute) setIntelOpen(true);
         if (isCasinoRoute) setCasinoOpen(true);
-    }, [pathname, isLeagueRoute, isIntelRoute, isCasinoRoute]);
+    }, [pathname, isLeagueRoute, isArchive2026Route, isIntelRoute, isCasinoRoute]);
 
     useEffect(() => {
         const updatePlayer = () => {
@@ -94,7 +99,7 @@ export default function SidebarContent({ stats, onLinkClick, playerName: initial
                             : 'border-white/10 shadow-2xl hover:border-gold/50'
                     }`}
                 >
-                    <img src="/ept-logo.jpg" alt="E.P.T. Poker League 2026 - Official Logo" className="w-full h-full object-cover" />
+                    <img src="/ept-logo.jpg" alt="E.P.T. Poker League 2027 - Official Logo" className="w-full h-full object-cover" />
                 </Link>
 
                 {isHighRoller && (
@@ -178,7 +183,7 @@ export default function SidebarContent({ stats, onLinkClick, playerName: initial
                         >
                             <div className="flex items-center gap-3">
                                 <Table className="w-4 h-4 text-gold" />
-                                <span className="font-black text-xs uppercase tracking-wider">The League</span>
+                                <span className="font-black text-xs uppercase tracking-wider">2027 League</span>
                             </div>
                             {leagueOpen ? <ChevronDown size={14} className="text-zinc-500" /> : <ChevronRight size={14} className="text-zinc-500" />}
                         </button>
@@ -214,6 +219,58 @@ export default function SidebarContent({ stats, onLinkClick, playerName: initial
                                                     {item.badge}
                                                 </span>
                                             )}
+                                        </Link>
+                                    );
+                                })}
+                            </div>
+                        )}
+                    </div>
+
+                    {/* 2026 SEASON ARCHIVE (Hall of Fame Sub-Pages) */}
+                    <div className="rounded-xl border border-gold/20 bg-black/25 overflow-hidden">
+                        <button
+                            type="button"
+                            onClick={() => setArchive2026Open(!archive2026Open)}
+                            className="w-full flex items-center justify-between px-3.5 py-2.5 text-zinc-300 hover:text-white hover:bg-white/5 transition min-h-[44px] cursor-pointer"
+                        >
+                            <div className="flex items-center gap-3">
+                                <Trophy className="w-4 h-4 text-amber-400" />
+                                <span className="font-black text-xs uppercase tracking-wider">2026 Archive</span>
+                            </div>
+                            <div className="flex items-center gap-1.5">
+                                <span className="px-1.5 py-0.2 rounded text-[8px] font-mono font-black uppercase bg-gold/15 text-gold border border-gold/30">
+                                    2026
+                                </span>
+                                {archive2026Open ? <ChevronDown size={14} className="text-zinc-500" /> : <ChevronRight size={14} className="text-zinc-500" />}
+                            </div>
+                        </button>
+
+                        {archive2026Open && (
+                            <div className="px-2 pb-2 space-y-0.5 border-t border-white/5 pt-1">
+                                {[
+                                    { name: '2026 Overview & Awards', href: '/2026', icon: Trophy },
+                                    { name: '2026 Final Standings', href: '/2026/standings', icon: Table },
+                                    { name: '2026 All 11 Games', href: '/2026/games', icon: CalendarDays },
+                                    { name: '2026 Gazette & Photos', href: '/2026/gazette', icon: Newspaper },
+                                ].map((item) => {
+                                    const Icon = item.icon;
+                                    const isActive = pathname === item.href;
+                                    return (
+                                        <Link
+                                            key={item.href}
+                                            href={item.href}
+                                            onClick={onLinkClick}
+                                            className={clsx(
+                                                "flex items-center justify-between px-3 py-2 rounded-lg text-xs transition-all min-h-[40px]",
+                                                isActive
+                                                    ? "bg-gold/15 text-gold font-bold border border-gold/30"
+                                                    : "text-zinc-400 hover:text-white hover:bg-white/5"
+                                            )}
+                                        >
+                                            <div className="flex items-center gap-2.5">
+                                                <Icon size={14} className={isActive ? "text-gold" : "text-zinc-500"} />
+                                                <span>{item.name}</span>
+                                            </div>
                                         </Link>
                                     );
                                 })}

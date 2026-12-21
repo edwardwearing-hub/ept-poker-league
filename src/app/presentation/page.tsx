@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     title: 'TV Final Table Broadcast & Ongoing Player Presentation',
     description: 'Broadcast-ready TV presentation showcasing auto-looping player league reports, 16+ career stats, session logs, and live tournament blind clock.',
     openGraph: {
-        title: 'TV Final Table Broadcast & Player Showcase | E.P.T. 2026',
+        title: 'TV Final Table Broadcast & Player Showcase | E.P.T. 2027',
         description: 'Auto-looping player league reports, career stats, and live championship broadcast.',
         url: '/presentation',
         images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'EPT TV Final Table' }],

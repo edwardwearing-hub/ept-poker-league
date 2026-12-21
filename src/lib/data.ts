@@ -4,6 +4,7 @@ import fs from 'fs';
 import { google } from 'googleapis';
 import { CANONICAL_PLAYER_NAMES, normalizePlayerName } from '@/lib/roster';
 import { FALLBACK_PLAYERS, FALLBACK_GAME_HISTORY, FALLBACK_TOTAL_POT } from '@/lib/sheetFallbackData';
+import { get2027SeasonSummary } from '@/lib/season2027';
 
 export async function getSheetsClient() {
     let auth;
@@ -116,6 +117,63 @@ let globalStatsCache: {
 const CACHE_TTL_MS = 60 * 1000; // 60 seconds cache for instant page navigation
 
 export async function getLeaderboardData(forceRefresh = false): Promise<PlayerStats[]> {
+    // 2027 Firestore Primary Source: once 2027 games exist in Firestore, serve qualified 2027 standings live
+    try {
+        const s2027 = await get2027SeasonSummary();
+        if (s2027.games.length > 0) {
+            const nicknames: Record<string, string> = {
+                "Edward Wearing": "The Bounty",
+                "Liam Duxbury": "The Shark",
+                "Luke Daly": "The Duke",
+                "Georgina Wearing": "The Queen",
+                "Chris Daly": "The Wildcard",
+                "Dave Blackburn": "The Professor",
+                "Nathen Benson": "Big Stack",
+                "Dave Taylor": "The Ace",
+            };
+            const avatars: Record<string, string> = {
+                "Edward Wearing": "/avatars/avatar_bounty.png",
+                "Liam Duxbury": "/avatars/avatar_shark.png",
+                "Luke Daly": "/avatars/avatar_duke.png",
+                "Dave Blackburn": "/avatars/avatar_dave_blackburn_1787685845732.png",
+            };
+            return s2027.qualifiedStandings.map(p => ({
+                rank: p.rank,
+                name: p.name,
+                nickname: nicknames[p.name] || "2027 Contender",
+                avatarUrl: avatars[p.name] || "/avatars/avatar_hoodie.png",
+                gamesPlayed: p.gamesPlayed,
+                wins: p.wins,
+                points: p.points,
+                rebuys: p.rebuys,
+                addOns: p.addOns,
+                cashPaid: p.cashPaid,
+                winnings: p.winnings,
+                profit: p.profit,
+                bonusChips: p.bonusChips,
+                knockOuts: p.knockOuts,
+                rivalPlayer: p.rivalPlayer,
+                rivalKoCount: p.rivalKoCount,
+                bulliedPlayer: p.bulliedPlayer,
+                bulliedKoCount: p.bulliedKoCount,
+                playerKnockoutMap: p.playerKnockoutMap,
+                knockedOutByMap: p.knockedOutByMap,
+                winPercentage: p.winPercentage,
+                avgKnockouts: p.gamesPlayed > 0 ? Number((p.knockOuts / p.gamesPlayed).toFixed(2)) : 0,
+                avgFinishPosition: p.avgFinish,
+                avgWinnings: p.gamesPlayed > 0 ? Number((p.winnings / p.gamesPlayed).toFixed(2)) : 0,
+                avgPoints: p.gamesPlayed > 0 ? Number((p.points / p.gamesPlayed).toFixed(2)) : 0,
+                bubbleFinishes: p.bubbleFinishes,
+                mostRebuysSingle: p.mostRebuysSingle,
+                totalHistoricalKOs: p.knockOuts,
+                totalTimesKnockedOut: p.timesKnockedOut,
+                koToGameRatio: p.gamesPlayed > 0 ? Number((p.knockOuts / p.gamesPlayed).toFixed(2)) : 0,
+            }));
+        }
+    } catch (e) {
+        console.warn('[Data] 2027 Firestore check skipped, falling back to Google Sheet:', e);
+    }
+
     if (!forceRefresh && leaderboardCache && Date.now() < leaderboardCache.expiresAt) {
         return leaderboardCache.data;
     }
@@ -790,6 +848,42 @@ let gameHistoryCache: { data: GameHistorySession[]; expiresAt: number } | null =
 let gazetteCache: { data: GazetteReport[]; expiresAt: number } | null = null;
 
 export async function getGameHistory(forceRefresh = false): Promise<GameHistorySession[]> {
+    // 2027 Firestore Primary Source: once 2027 games exist, serve 2027 game history
+    try {
+        const s2027 = await get2027SeasonSummary();
+        if (s2027.games.length > 0) {
+            return s2027.games.map(g => {
+                const koMap: Record<string, number> = {};
+                g.players.filter(p => p.played).forEach(p => {
+                    (p.knockedOutBy || []).forEach(k => {
+                        koMap[k] = (koMap[k] || 0) + 1;
+                    });
+                });
+                return {
+                    date: g.date,
+                    prizePot: g.potTotal,
+                    sidePot: g.sidePot,
+                    results: g.players
+                        .filter(p => p.played)
+                        .sort((a, b) => (a.position || 99) - (b.position || 99))
+                        .map(p => {
+                            const kos = koMap[p.name] || 0;
+                            const placePts = p.position === 1 ? 10 : p.position === 2 ? 6 : p.position === 3 ? 4 : p.position === 4 ? 3 : p.position === 5 ? 2 : 0;
+                            return {
+                                name: p.name,
+                                place: p.position ? String(p.position) : '',
+                                winnings: p.winnings,
+                                points: 1 + placePts + kos,
+                                kos,
+                            };
+                        }),
+                };
+            });
+        }
+    } catch (e) {
+        console.warn('[Data] 2027 Firestore history check skipped:', e);
+    }
+
     if (!forceRefresh && gameHistoryCache && Date.now() < gameHistoryCache.expiresAt) {
         return gameHistoryCache.data;
     }

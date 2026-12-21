@@ -750,7 +750,7 @@ export default function TVPresentationClient({
             const quote =
                 p.gamesPlayed > 0
                     ? `Rank #${p.rank} • ${p.points} Pts (${avgPts} Pts/Gm) • ${p.wins || 0} Wins • ${m.podiumCount} Podiums`
-                    : `Rank #${p.rank} • 0 Games Logged in 2026 Season`;
+                    : `Rank #${p.rank} • 0 Games Logged in 2027 Season`;
 
             const stripCount = (s: string) => s.replace(/\s*\([^)]*\)\s*/g, '').trim();
 
@@ -822,7 +822,7 @@ export default function TVPresentationClient({
                             ? `Over ${p.gamesPlayed} appearances, ${p.name} has paid £${m.cashPaid} into the prize pool (${p.rebuys || 0} rebuys, ${m.avgRebuysPerGame.toFixed(2)} avg rebuys/game, ${p.addOns || 0} add-ons @ £10 each) and won £${p.winnings || 0} in gross payouts for an official net profit of ${
                                   p.profit >= 0 ? `+£${p.profit}` : `-£${Math.abs(p.profit)}`
                               } (${m.roiPct >= 0 ? `+${m.roiPct}%` : `${m.roiPct}%`} ROI, £${avgWin} avg winnings/game). Highest single-game payout: £${m.highestWinAmount} (${m.highestWinLabel}).`
-                            : `£0 paid in buy-ins and £0 won in payouts recorded on the 2026 season sheet.`
+                            : `£0 paid in buy-ins and £0 won in payouts recorded on the 2027 season sheet.`
                 },
                 {
                     title: 'III. Recorded Finishing Positions & Podiums',
@@ -833,7 +833,7 @@ export default function TVPresentationClient({
                               }, ${m.winRate}% win rate) and ${m.podiumCount} top-3 finishes (${m.podiumRate}% podium rate). Worst recorded finish: ${formatOrdinal(m.worstPosition)} (${m.worstPositionLabel}), with an Average Finish Position of ${
                                   m.avgFinish > 0 ? m.avgFinish.toFixed(1) : 'N/A'
                               } and ${m.bubbleCount} bubble ${m.bubbleCount === 1 ? 'finish' : 'finishes'} (finishing 1 spot outside the money).`
-                            : `No tournament finishing positions recorded in the 2026 game history log.`
+                            : `No tournament finishing positions recorded in the 2027 game history log.`
                 },
                 {
                     title: 'IV. Knockouts, Eliminations & Sheet Rivalry Log',
@@ -1012,7 +1012,7 @@ export default function TVPresentationClient({
                     subtext:
                         nemesisKoCount > 0
                             ? `Knocked Out By ${nemesisKoCount}x Across League • You KO'd Them ${nemesisReverseKoCount}x`
-                            : '0 Times Knocked Out Across 2026 League',
+                            : '0 Times Knocked Out Across 2027 League',
                     category: 'rivalry',
                     highlightColor: 'text-red-400 border-red-500/30 bg-red-950/25'
                 },
@@ -1023,7 +1023,7 @@ export default function TVPresentationClient({
                     subtext:
                         pigeonKoCount > 0
                             ? `Knocked Out ${pigeonKoCount}x Across League • They KO'd You ${pigeonReverseKoCount}x`
-                            : '0 Opponents Knocked Out Across 2026 League',
+                            : '0 Opponents Knocked Out Across 2027 League',
                     category: 'rivalry',
                     highlightColor: 'text-emerald-400 border-emerald-500/30 bg-emerald-950/25'
                 }
@@ -1038,7 +1038,7 @@ export default function TVPresentationClient({
                 attendancePct,
                 headline:
                     p.gamesPlayed === 0
-                        ? `Rank #${p.rank} • 0 Appearances Logged in 2026 Season`
+                        ? `Rank #${p.rank} • 0 Appearances Logged in 2027 Season`
                         : `Rank #${p.rank} Official League Dossier • ${p.points} Championship Points`,
                 quote,
                 reportParagraphs,
@@ -1113,15 +1113,15 @@ export default function TVPresentationClient({
         // Session-by-session non-player summary
         let runningSidePot = 0;
         let maxPlayersInGame = 0;
-        let maxPlayersDate = '2026 Season';
+        let maxPlayersDate = '2027 Season';
         let minPlayersInGame = 99;
         let biggestNightlyPot = 0;
-        let biggestPotLabel = '2026 Season';
+        let biggestPotLabel = '2027 Season';
         let smallestNightlyPot = 999999;
-        let smallestPotLabel = '2026 Season';
+        let smallestPotLabel = '2027 Season';
         let biggestSinglePayout = 0;
         let mostKOsInSingleNight = 0;
-        let mostKOsNightLabel = '2026 Season';
+        let mostKOsNightLabel = '2027 Season';
 
         const tierCounts: Record<number, { count: number; basePts: number; totalPts: number; totalCash: number }> = {
             1: { count: 0, basePts: 10, totalPts: 0, totalCash: 0 },
@@ -1707,7 +1707,7 @@ export default function TVPresentationClient({
             items.push({
                 tag: '🏆 TITLE RACE',
                 tagColor: 'bg-gold text-black',
-                text: `${leader.player.name} leads the 2026 Championship on ${leader.player.points} pts (+${(leader.player.bonusChips || 0).toLocaleString()} bonus chips), just ${leader.player.points - runnerUp.player.points} pts ahead of #2 ${runnerUp.player.name} (${runnerUp.player.points} pts)!`
+                text: `${leader.player.name} leads the 2027 Championship on ${leader.player.points} pts (+${(leader.player.bonusChips || 0).toLocaleString()} bonus chips), just ${leader.player.points - runnerUp.player.points} pts ahead of #2 ${runnerUp.player.name} (${runnerUp.player.points} pts)!`
             });
         }
 
@@ -2381,7 +2381,7 @@ export default function TVPresentationClient({
                 cards: [
                     {
                         title: '🦈 THE APEX SHARK',
-                        subtitle: '2026 Championship Points Leader',
+                        subtitle: '2027 Championship Points Leader',
                         winner: pointsLeader.player.name,
                         stat: `${pointsLeader.player.points} League Pts`,
                         detail: `Top of the food chain across ${pointsLeader.player.gamesPlayed} games (${(pointsLeader.player.points / Math.max(1, pointsLeader.player.gamesPlayed)).toFixed(1)} pts/game).`,
@@ -2487,7 +2487,7 @@ export default function TVPresentationClient({
                         subtitle: 'Most Knockouts Against a Single Opponent',
                         winner: archBully.player.name,
                         stat: `${archBully.pigeonKoCount}x KOs vs ${archBully.pigeonCleanName.split(' ')[0]}`,
-                        detail: `Eliminated ${archBully.pigeonCleanName} ${archBully.pigeonKoCount} times over the course of the 2026 league.`,
+                        detail: `Eliminated ${archBully.pigeonCleanName} ${archBully.pigeonKoCount} times over the course of the 2027 league.`,
                         color: 'border-emerald-500/50 bg-gradient-to-b from-emerald-950/40 to-black text-emerald-300'
                     },
                     {
@@ -3307,7 +3307,7 @@ export default function TVPresentationClient({
                                 <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500/25 via-emerald-900/40 to-black border-2 border-emerald-400/50 flex flex-col items-center justify-center shadow-[0_0_25px_rgba(16,185,129,0.25)] shrink-0">
                                     <span className="text-xl leading-none">🏆</span>
                                     <span className="text-[9px] font-black text-emerald-300 uppercase tracking-widest mt-0.5">
-                                        2026
+                                        2027
                                     </span>
                                 </div>
                                 <div>
@@ -3951,7 +3951,7 @@ export default function TVPresentationClient({
                                     {/* Official Scoring & Final Stack Conversion Charter */}
                                     <div className="bg-emerald-950/20 border border-emerald-500/30 rounded-xl p-3 mt-3">
                                         <span className="text-[10px] font-black uppercase tracking-widest text-emerald-300 block mb-1.5">
-                                            Official E.P.T. 2026 Scoring &amp; Final Charter
+                                            Official E.P.T. 2027 Scoring &amp; Final Charter
                                         </span>
                                         <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-[11px] text-zinc-300 font-mono">
                                             <div>• 1st Place: <strong className="text-white">10 PTS</strong></div>
@@ -4048,7 +4048,7 @@ export default function TVPresentationClient({
                             </span>
                         </div>
                         <h1 className="text-base sm:text-xl font-black uppercase text-white tracking-tight flex items-center gap-2 italic leading-tight">
-                            <span>E.P.T. 2026 Championship Presentation</span>
+                            <span>E.P.T. 2027 Championship Presentation</span>
                             <Crown className="w-4 h-4 text-gold fill-gold/20" />
                         </h1>
                     </div>

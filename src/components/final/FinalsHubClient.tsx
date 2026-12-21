@@ -122,7 +122,7 @@ export default function FinalsHubClient({ players, totalPot, history = [], repor
 
     // Load user vote from localStorage
     useEffect(() => {
-        const savedVote = localStorage.getItem('ept_championship_vote_2026');
+        const savedVote = localStorage.getItem('ept_championship_vote_2027');
         if (savedVote) {
             setUserVote(savedVote);
         }
@@ -141,7 +141,7 @@ export default function FinalsHubClient({ players, totalPot, history = [], repor
     const handleVote = (playerName: string) => {
         if (userVote) return;
         setUserVote(playerName);
-        localStorage.setItem('ept_championship_vote_2026', playerName);
+        localStorage.setItem('ept_championship_vote_2027', playerName);
         setVoteCounts(prev => ({
             ...prev,
             [playerName]: (prev[playerName] || 0) + 1
@@ -414,7 +414,7 @@ export default function FinalsHubClient({ players, totalPot, history = [], repor
                         </h1>
 
                         <p className="text-zinc-300 text-sm sm:text-base leading-relaxed">
-                            The 2026 season championship approaches. Deep-dive into official spreadsheet dossiers, player roasts, qualification scenarios, award superlatives, and Vegas championship odds.
+                            The 2027 season championship approaches. Deep-dive into official spreadsheet dossiers, player roasts, qualification scenarios, award superlatives, and Vegas championship odds.
                         </p>
 
                         <div className="pt-2 flex flex-wrap items-center gap-3">
@@ -534,7 +534,7 @@ export default function FinalsHubClient({ players, totalPot, history = [], repor
                                 Official Hardware
                             </span>
                         </div>
-                        <h4 className="text-base font-black text-white uppercase tracking-tight">The 2026 Champion's Urn</h4>
+                        <h4 className="text-base font-black text-white uppercase tracking-tight">The 2027 Champion's Urn</h4>
                         <p className="text-xs text-zinc-400 mt-2 leading-relaxed">
                             Crafted in polished gold and black marble. The winner of the December Grand Final will carve their name onto the permanent honours board and claim 50% of the season prize vault.
                         </p>
@@ -847,7 +847,7 @@ export default function FinalsHubClient({ players, totalPot, history = [], repor
                         <div>
                             <h3 className="text-lg font-black uppercase text-white flex items-center gap-2">
                                 <Target className="w-5 h-5 text-ept-red" />
-                                2026 Qualification &amp; Playoff Scenarios
+                                2027 Qualification &amp; Playoff Scenarios
                             </h3>
                             <p className="text-xs text-zinc-400 mt-0.5">
                                 {gamesRemaining > 0 
@@ -898,7 +898,7 @@ export default function FinalsHubClient({ players, totalPot, history = [], repor
                                 statusText = `Current #1 Seed (+${leaderPoints - (players[1]?.points || 0)} pts)`;
                                 statusColor = 'border-gold bg-gold/15 text-gold shadow-[0_0_15px_rgba(212,175,55,0.3)]';
                                 scenario = gamesRemaining === 1 
-                                    ? `One game left! Needs ${Math.max(1, (players[1]?.points || 0) + 11 - player.points)} points in Game 9 to mathematically clinch the 2026 Crown.`
+                                    ? `One game left! Needs ${Math.max(1, (players[1]?.points || 0) + 11 - player.points)} points in Game 9 to mathematically clinch the 2027 Crown.`
                                     : `Controls own destiny. A single win or top-3 finish over the remaining ${gamesRemaining} games locks in the crown.`;
                             } else if (canReachFirst) {
                                 statusText = `Championship Contender (-${ptsBehind} pts)`;
@@ -978,7 +978,7 @@ export default function FinalsHubClient({ players, totalPot, history = [], repor
                         <div>
                             <h3 className="text-lg font-black uppercase text-white flex items-center gap-2">
                                 <Trophy className="w-5 h-5 text-gold" />
-                                2026 Season Superlatives &amp; Hall of Fame
+                                2027 Season Superlatives &amp; Hall of Fame
                             </h3>
                             <p className="text-xs text-zinc-400 mt-0.5">
                                 Honouring the ruthless, the stubborn, and the most generous bankrolls of the season.
@@ -1172,7 +1172,7 @@ export default function FinalsHubClient({ players, totalPot, history = [], repor
 
                             <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
                                 <div>
-                                    <h4 className="text-xl font-black uppercase text-white tracking-tight">River Rat of 2026</h4>
+                                    <h4 className="text-xl font-black uppercase text-white tracking-tight">River Rat of 2027</h4>
                                     <p className="text-xs text-zinc-400 mt-1">Most heart-stopping bad beats and river suck-outs.</p>
                                 </div>
 
@@ -1202,7 +1202,7 @@ export default function FinalsHubClient({ players, totalPot, history = [], repor
                             <div className="relative h-44 w-full overflow-hidden bg-zinc-950">
                                 <img 
                                     src="/images/final/award_blood_feud.jpg" 
-                                    alt="Blood Feud of 2026" 
+                                    alt="Blood Feud of 2027" 
                                     className="w-full h-full object-cover group-hover:scale-105 transition-all duration-700" 
                                 />
                                 <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
@@ -1213,7 +1213,7 @@ export default function FinalsHubClient({ players, totalPot, history = [], repor
 
                             <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
                                 <div>
-                                    <h4 className="text-xl font-black uppercase text-white tracking-tight">Blood Feud of 2026</h4>
+                                    <h4 className="text-xl font-black uppercase text-white tracking-tight">Blood Feud of 2027</h4>
                                     <p className="text-xs text-zinc-400 mt-1">The fiercest head-to-head title collision at the table.</p>
                                 </div>
 
@@ -1255,7 +1255,7 @@ export default function FinalsHubClient({ players, totalPot, history = [], repor
                                 Championship Odds &amp; Community Predictions Poll
                             </h3>
                             <p className="text-xs text-zinc-400 mt-0.5">
-                                Cast your vote for who takes home the 2026 Crown. Vegas odds calculated on live season form.
+                                Cast your vote for who takes home the 2027 Crown. Vegas odds calculated on live season form.
                             </p>
                         </div>
                         {userVote && (

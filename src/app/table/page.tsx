@@ -10,17 +10,17 @@ export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
     title: 'Official League Standings & Full Sheet',
-    description: 'Complete statistical ledger, points, profit, cash paid, rebuys, and KOs for all players in the E.P.T. 2026 Poker League.',
+    description: 'Complete statistical ledger, points, profit, cash paid, rebuys, and KOs for all players in the E.P.T. 2027 Poker League.',
     openGraph: {
-        title: 'Official League Standings & Full Sheet | E.P.T. 2026',
-        description: 'Complete statistical ledger, points, profit, and KOs for all players in the E.P.T. 2026 Poker League.',
+        title: 'Official League Standings & Full Sheet | E.P.T. 2027',
+        description: 'Complete statistical ledger, points, profit, and KOs for all players in the E.P.T. 2027 Poker League.',
         url: '/table',
         images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'EPT League Table Standings' }],
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'Official League Standings & Full Sheet | E.P.T. 2026',
-        description: 'Complete statistical ledger, points, profit, and KOs for all players in the E.P.T. 2026 Poker League.',
+        title: 'Official League Standings & Full Sheet | E.P.T. 2027',
+        description: 'Complete statistical ledger, points, profit, and KOs for all players in the E.P.T. 2027 Poker League.',
         images: ['/og-image.jpg'],
     },
 };
@@ -71,7 +71,7 @@ export default async function TablePage() {
                             </div>
                             <h4 className="text-base font-black text-white uppercase tracking-tight">Authentic E.P.T. Clay Chips</h4>
                             <p className="text-xs text-zinc-400 mt-2 leading-relaxed">
-                                Heavy casino-grade 14-gram composite clay chips with distinctive dual-tone edge striping and 2026 championship center inlays.
+                                Heavy casino-grade 14-gram composite clay chips with distinctive dual-tone edge striping and 2027 championship center inlays.
                             </p>
                         </div>
                         <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs font-mono text-zinc-400">

@@ -52,7 +52,7 @@ export default function ChampionshipCountdownBanner({
                     </div>
 
                     <h2 className="text-xl sm:text-3xl lg:text-4xl font-black uppercase text-white tracking-tight italic flex items-center gap-2 sm:gap-3">
-                        <span>The Road to the 2026 Crown</span>
+                        <span>The Road to the 2027 Crown</span>
                         <Crown className="w-6 h-6 sm:w-8 sm:h-8 text-gold fill-gold/20 inline-block drop-shadow-[0_0_20px_rgba(255,215,0,0.8)] shrink-0" />
                     </h2>
 

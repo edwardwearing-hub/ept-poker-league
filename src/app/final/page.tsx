@@ -8,16 +8,16 @@ export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
     title: 'December Grand Final | The Road to the Crown',
-    description: 'Track the qualification cutoff, championship prize pool, and top contenders for the E.P.T. 2026 December Grand Final.',
+    description: 'Track the qualification cutoff, championship prize pool, and top contenders for the E.P.T. 2027 December Grand Final.',
     openGraph: {
-        title: 'December Grand Final | E.P.T. 2026 Poker League',
-        description: 'Track the qualification cutoff, championship prize pool, and top contenders for the E.P.T. 2026 December Grand Final.',
+        title: 'December Grand Final | E.P.T. 2027 Poker League',
+        description: 'Track the qualification cutoff, championship prize pool, and top contenders for the E.P.T. 2027 December Grand Final.',
         images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'EPT December Grand Final' }],
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'December Grand Final | E.P.T. 2026 Poker League',
-        description: 'Track the qualification cutoff, championship prize pool, and top contenders for the E.P.T. 2026 December Grand Final.',
+        title: 'December Grand Final | E.P.T. 2027 Poker League',
+        description: 'Track the qualification cutoff, championship prize pool, and top contenders for the E.P.T. 2027 December Grand Final.',
         images: ['/og-image.jpg'],
     },
 };
