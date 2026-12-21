@@ -46,6 +46,7 @@ next-env.d.ts
 # audit instruction documents
 *.pdf
 !public/EPT_2026_Season_Report_Mobile.pdf
+!public/EPT_Classic_Archive_2013_2019_Mobile.pdf
 
 # raw game asset archives
 *.zip

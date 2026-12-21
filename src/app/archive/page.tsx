@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import HistoricalArchiveSubNav from '@/components/HistoricalArchiveSubNav';
+import CareerTrajectoryChart, { type TrajectorySeries } from '@/components/CareerTrajectoryChart';
 import {
   HISTORICAL_SEASONS,
   getHistoricalCombinedStandings,
 } from '@/lib/archiveHistory';
-import { Archive, Trophy, ArrowRight, Coins, Skull, CalendarDays } from 'lucide-react';
+import { ARCHIVE_2026_STANDINGS } from '@/lib/archive2026';
+import { Archive, Trophy, ArrowRight, Coins, Skull, CalendarDays, Download } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Historical Vault (2013–2019) | E.P.T. Poker League',
@@ -17,6 +19,32 @@ export default function HistoricalArchivePage() {
   const totalGames = HISTORICAL_SEASONS.reduce((acc, s) => acc + s.games.length, 0);
   const totalKOs = combined.reduce((acc, p) => acc + p.knockOuts, 0);
   const totalWinnings = combined.reduce((acc, p) => acc + p.winnings, 0);
+
+  // Build Multi-Season Career Trajectory (2013 -> 2014 -> 2015 -> 2019 -> 2026) for top 6 legends
+  const trajYears = [...HISTORICAL_SEASONS.map(s => s.year), 2026];
+  const palette = ['#f3d98b', '#34d399', '#38bdf8', '#f87171', '#c084fc', '#fb923c'];
+  const coreLegends = ['Edward Wearing', 'Luke Daly', 'Georgina Wearing', 'Chris Daly', 'Dave Taylor', 'Daniel Horne'];
+  const trajSeries: TrajectorySeries[] = coreLegends.map((name, idx) => {
+    let cumPts = 0;
+    let cumProfit = 0;
+    const pointsByYear: number[] = [];
+    const profitByYear: number[] = [];
+    for (const yr of trajYears) {
+      if (yr === 2026) {
+        const p26 = ARCHIVE_2026_STANDINGS.find(p => p.name === name);
+        cumPts += p26?.points || 0;
+        cumProfit += p26?.profit || 0;
+      } else {
+        const s = HISTORICAL_SEASONS.find(x => x.year === yr);
+        const p = s?.standings.find(x => x.name === name);
+        cumPts += p?.points || 0;
+        cumProfit += p?.profit || 0;
+      }
+      pointsByYear.push(cumPts);
+      profitByYear.push(cumProfit);
+    }
+    return { name, color: palette[idx % palette.length], pointsByYear, profitByYear };
+  });
 
   return (
     <div className="space-y-8 animate-in fade-in duration-500 font-sans">
@@ -35,6 +63,16 @@ export default function HistoricalArchivePage() {
           <p className="text-sm sm:text-base text-zinc-300 leading-relaxed">
             Four legendary seasons of E.P.T. Poker League history (<strong className="text-gold">2013, 2014, 2015, and 2019</strong>) — preserved with full final standings, career totals, and game-by-game results.
           </p>
+          <div className="pt-2">
+            <a
+              href="/EPT_Classic_Archive_2013_2019_Mobile.pdf"
+              download="EPT_Classic_Archive_2013_2019_Mobile.pdf"
+              className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 via-gold to-yellow-400 text-black font-black text-xs uppercase tracking-wider inline-flex items-center gap-2 shadow-[0_0_18px_rgba(212,175,55,0.35)] hover:brightness-110 transition"
+            >
+              <Download size={14} />
+              <span>Download 2013–2019 Almanac PDF</span>
+            </a>
+          </div>
         </div>
 
         <div className="grid grid-cols-2 xl:grid-cols-4 gap-3 mt-6">
@@ -116,6 +154,9 @@ export default function HistoricalArchivePage() {
           })}
         </div>
       </section>
+
+      {/* Career Trajectory Chart (2013 -> 2026) */}
+      <CareerTrajectoryChart years={trajYears} series={trajSeries} />
 
       {/* Combined 2013-2019 All-Time Leaderboard */}
       <section className="space-y-4">

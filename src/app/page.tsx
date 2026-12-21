@@ -9,6 +9,8 @@ import SyndicateAnnouncementModal from "@/components/SyndicateAnnouncementModal"
 import ChampionshipCountdownBanner from "@/components/ChampionshipCountdownBanner";
 import PrizePoolCalculator from "@/components/PrizePoolCalculator";
 import HostOperationsBanner from "@/components/HostOperationsBanner";
+import Season2027PredictionsPoll from "@/components/Season2027PredictionsPoll";
+import EptFlashbackCard from "@/components/EptFlashbackCard";
 import DevWrapper from "@/components/dev/DevWrapper";
 import { getGlobalStats, getLeaderboardData } from "@/lib/data";
 import { GraduationCap, Dices, Sparkles, ArrowRight, Flame, Trophy, Crown, Download, FileText } from "lucide-react";
@@ -115,6 +117,16 @@ export default async function Home() {
       {/* Next Game Countdown Section */}
       <DevWrapper id="home-countdown" label="Next Game Countdown">
         <NextGameCountdown initialTargetDate={stats.nextGameDate} />
+      </DevWrapper>
+
+      {/* 2027 Pre-Season Predictions Poll (10 Locked-In Votes for Final Report) */}
+      <DevWrapper id="home-2027-predictions" label="2027 Pre-Season Predictions">
+        <Season2027PredictionsPoll />
+      </DevWrapper>
+
+      {/* E.P.T. Historical Vault Flashback Widget */}
+      <DevWrapper id="home-vault-flashback" label="E.P.T. Vault Flashback">
+        <EptFlashbackCard />
       </DevWrapper>
 
       {/* December Grand Final Road to Crown Banner */}

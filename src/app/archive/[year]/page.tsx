@@ -5,7 +5,7 @@ import {
   HISTORICAL_SEASONS,
   getHistoricalSeasonByYear,
 } from '@/lib/archiveHistory';
-import { Trophy, Coins, Skull, CalendarDays } from 'lucide-react';
+import { Trophy, Coins, Skull, CalendarDays, Flame, Award, Shield, Sparkles } from 'lucide-react';
 
 interface Props {
   params: Promise<{ year: string }>;
@@ -34,6 +34,28 @@ export default async function HistoricalSeasonDetailPage({ params }: Props) {
   const profitKing = [...season.standings].sort((a, b) => b.profit - a.profit)[0];
   const koKing = [...season.standings].sort((a, b) => b.knockOuts - a.knockOuts)[0];
   const totalWinnings = season.standings.reduce((acc, p) => acc + p.winnings, 0);
+
+  // Compute Classic Season Superlatives
+  const rebuyKing = [...season.standings].sort((a, b) => b.rebuys - a.rebuys)[0];
+  const ironman = [...season.standings].sort((a, b) => b.gamesPlayed - a.gamesPlayed || b.points - a.points)[0];
+  const bestWinRatePlayer = [...season.standings]
+    .filter(p => p.gamesPlayed >= 3 && p.wins > 0)
+    .sort((a, b) => b.wins / b.gamesPlayed - a.wins / a.gamesPlayed)[0];
+
+  let biggestNight = { name: '', winnings: 0, date: '' };
+  const podiumsNoWin = new Map<string, number>();
+  const winSet = new Set(season.standings.filter(p => p.wins > 0).map(p => p.name));
+  for (const g of season.games) {
+    for (const r of g.results) {
+      if (r.winnings > biggestNight.winnings) {
+        biggestNight = { name: r.name, winnings: r.winnings, date: g.date };
+      }
+      if (r.place <= 3 && !winSet.has(r.name)) {
+        podiumsNoWin.set(r.name, (podiumsNoWin.get(r.name) || 0) + 1);
+      }
+    }
+  }
+  const bridesmaidEntry = Array.from(podiumsNoWin.entries()).sort((a, b) => b[1] - a[1])[0];
 
   return (
     <div className="space-y-8 animate-in fade-in duration-500 font-sans">
@@ -90,6 +112,66 @@ export default async function HistoricalSeasonDetailPage({ params }: Props) {
               </>
             )}
           </div>
+        </div>
+      </section>
+
+      {/* Classic Season Superlatives */}
+      <section className="space-y-4">
+        <h2 className="text-2xl font-black text-white border-l-4 border-gold pl-4 uppercase tracking-tight">
+          {season.year} Season Superlatives &amp; Awards
+        </h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {rebuyKing && rebuyKing.rebuys > 0 && (
+            <div className="rounded-2xl border border-amber-500/30 bg-charcoal-card p-4 space-y-1">
+              <div className="text-[11px] font-black uppercase tracking-widest text-amber-300 flex items-center gap-1.5">
+                <Flame size={13} /> ATM Sponsor (Rebuy King)
+              </div>
+              <div className="text-lg font-black text-white">{rebuyKing.name}</div>
+              <div className="text-xs font-mono text-zinc-400">{rebuyKing.rebuys} Rebuys across {rebuyKing.gamesPlayed} games</div>
+            </div>
+          )}
+
+          {biggestNight.winnings > 0 && (
+            <div className="rounded-2xl border border-emerald-500/30 bg-charcoal-card p-4 space-y-1">
+              <div className="text-[11px] font-black uppercase tracking-widest text-emerald-400 flex items-center gap-1.5">
+                <Sparkles size={13} /> Biggest Single-Night Cash
+              </div>
+              <div className="text-lg font-black text-white">{biggestNight.name}</div>
+              <div className="text-xs font-mono text-emerald-300">£{biggestNight.winnings} on {biggestNight.date}</div>
+            </div>
+          )}
+
+          {bestWinRatePlayer && (
+            <div className="rounded-2xl border border-gold/30 bg-charcoal-card p-4 space-y-1">
+              <div className="text-[11px] font-black uppercase tracking-widest text-gold flex items-center gap-1.5">
+                <Award size={13} /> Highest Win Rate (3+ Games)
+              </div>
+              <div className="text-lg font-black text-white">{bestWinRatePlayer.name}</div>
+              <div className="text-xs font-mono text-zinc-300">
+                {((bestWinRatePlayer.wins / bestWinRatePlayer.gamesPlayed) * 100).toFixed(1)}% ({bestWinRatePlayer.wins}W in {bestWinRatePlayer.gamesPlayed}g)
+              </div>
+            </div>
+          )}
+
+          {ironman && (
+            <div className="rounded-2xl border border-cyan-500/30 bg-charcoal-card p-4 space-y-1">
+              <div className="text-[11px] font-black uppercase tracking-widest text-cyan-300 flex items-center gap-1.5">
+                <Shield size={13} /> Ironman Attendance
+              </div>
+              <div className="text-lg font-black text-white">{ironman.name}</div>
+              <div className="text-xs font-mono text-zinc-400">{ironman.gamesPlayed} Games Played</div>
+            </div>
+          )}
+
+          {bridesmaidEntry && (
+            <div className="rounded-2xl border border-purple-500/30 bg-charcoal-card p-4 space-y-1">
+              <div className="text-[11px] font-black uppercase tracking-widest text-purple-300 flex items-center gap-1.5">
+                <Trophy size={13} /> Bridesmaid Award
+              </div>
+              <div className="text-lg font-black text-white">{bridesmaidEntry[0]}</div>
+              <div className="text-xs font-mono text-zinc-400">{bridesmaidEntry[1]} podiums without a win</div>
+            </div>
+          )}
         </div>
       </section>
 

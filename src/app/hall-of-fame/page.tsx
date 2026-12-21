@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { HISTORICAL_SEASONS } from '@/lib/archiveHistory';
-import { ARCHIVE_2026_STANDINGS, ARCHIVE_2026_SUMMARY } from '@/lib/archive2026';
+import { ARCHIVE_2026_STANDINGS, ARCHIVE_2026_SUMMARY, ARCHIVE_2026_GAMES } from '@/lib/archive2026';
 import { get2027SeasonSummary } from '@/lib/season2027';
+import HeadToHeadComparator, { type H2HGameSnapshot } from '@/components/HeadToHeadComparator';
 import { Crown, Trophy, Skull, Coins, Flame, CalendarDays, ArrowRight } from 'lucide-react';
 
 export const dynamic = 'force-dynamic';
@@ -114,6 +115,29 @@ export default async function HallOfFamePage() {
     (a, b) => b.points - a.points || b.wins - a.wins || b.profit - a.profit
   );
 
+  // Build game snapshots across 2013-2019, 2026, and 2027 for Head-to-Head Comparator
+  const h2hGames: H2HGameSnapshot[] = [
+    ...HISTORICAL_SEASONS.flatMap(s =>
+      s.games.map(g => ({
+        year: s.year,
+        date: g.date,
+        results: g.results.map(r => ({ name: r.name, place: r.place })),
+      }))
+    ),
+    ...ARCHIVE_2026_GAMES.map(g => ({
+      year: 2026,
+      date: g.date,
+      results: g.results.map(r => ({ name: r.name, place: r.place })),
+    })),
+    ...season2027.games.map(g => ({
+      year: 2027,
+      date: g.date,
+      results: g.players
+        .filter(p => p.played && p.position)
+        .map(p => ({ name: p.name, place: p.position as number })),
+    })),
+  ];
+
   const pointsKing = allTime[0];
   const winsKing = [...allTime].sort((a, b) => b.wins - a.wins || b.points - a.points)[0];
   const profitKing = [...allTime].sort((a, b) => b.profit - a.profit)[0];
@@ -219,6 +243,9 @@ export default async function HallOfFamePage() {
           })}
         </div>
       </section>
+
+      {/* Head-to-Head Career Comparator */}
+      <HeadToHeadComparator players={allTime} games={h2hGames} />
 
       {/* Combined All-Time Leaderboard */}
       <section className="space-y-4">
